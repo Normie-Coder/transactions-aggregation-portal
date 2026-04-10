@@ -1,0 +1,124 @@
+<!-- <p>transaction works!</p> -->
+ <app-header></app-header>
+<div class="container ">
+    <h2 class="text-center textColor header-buff">Transactions</h2>
+    <!--
+  <div class="dropdown">
+    <button class=" text-center textColor header-buff btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+      Statistic Type
+    </button>
+    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+      <a class="dropdown-item" [routerLink]="[]" (click)="onChangeStats('total')" [routerLinkActive]="['active']">Total</a>
+      <a class="dropdown-item" [routerLink]="[]" (click)="onChangeStats('average')" [routerLinkActive]="['active']">Average</a>
+      <a class="dropdown-item" [routerLink]="[]" (click)="onChangeStats('count')" [routerLinkActive]="['active']">Count</a>
+      <a class="dropdown-item" [routerLink]="[]" (click)="onChangeStats('min')" [routerLinkActive]="['active']">Min</a>
+      <a class="dropdown-item" (click)="onChangeStats('max')" [routerLinkActive]="['active']">Max</a>
+    </div>
+</div>
+-->
+<div class="row" id="selectors">
+  <div id="statis" class="col">
+  <label class="label" for="myListOptions">Statistic Type</label>
+  <select class="form-select" aria-label="Default select example" [(ngModel)]="selectedValue" (ngModelChange)="onChangeStats($event)">
+    <option  [ngValue]="0">Total</option>
+    <option  [ngValue]="1">Average</option>
+    <option  [ngValue]="2">Count</option>
+    <option  [ngValue]="3">Min</option>
+    <option  [ngValue]="4">Max</option>
+ 
+  </select>
+</div>
+<!--
+<div id="statis" class="col">
+
+  <div class="row">
+    <div class="col">
+      <label for="lower" class="upper">Lower age limit</label>
+      <input 
+        id="lower" 
+        type="number" 
+        name="lower" 
+        required
+        [(ngModel)]="lower"
+        min="20" 
+        max="70"
+        class="form-control"/>
+    </div>
+    <div class="col">
+      <label for="upper" class="upper">Upper age limit</label>
+      <input 
+        id="upper" 
+        type="number" 
+        name="upper" 
+        required
+        [(ngModel)]="upper"
+        min="20" 
+        max="70"
+        class="form-control"/>
+    </div>
+  </div>
+  
+  
+</div>
+-->
+</div>
+
+
+  <div id="divUsers" (dblclick)="onUsersTransaction()">
+    <div  class="row staticRow" *ngFor="let user of users;let i = index">
+     <div class="col ">
+      <div class="clickable">
+        <span>{{user.firstName + ' '+ user.lastName}}</span>
+      <br/>
+      <span>{{user.city.name}}</span>
+    </div>
+    <!-- <div class="col right-aligned-text">
+      <span>{{user.transactionStatistics.total}}</span>
+    </div> -->
+  </div>
+
+  <div class="col ">
+      <div class="clickable right-aligned-text">
+        <span>{{stat=='count'?'Transaction count':stat.replace(this.stat.at(0),this.stat.at(0).toUpperCase())}}</span>
+      <br/>
+      <span>{{user.transactionStatistics[stat]}}</span>
+    </div>
+    
+  </div>
+    
+  </div>
+    </div>
+   
+    
+    <div   class="row marginby20">
+
+        
+
+        <div id="divGender" class="col">
+            
+                <canvas id="myPieChart" width="50" height="50">
+
+                </canvas>
+            
+        </div>
+
+        <div id="divCities" class="col">
+            
+                <canvas id="myBarChart" width="200" height="200">
+
+                </canvas>
+            
+        </div>
+      
+    
+  </div>
+  
+
+  
+    
+  
+    
+</div>
+
+<router-outlet></router-outlet>
+<app-footer></app-footer>

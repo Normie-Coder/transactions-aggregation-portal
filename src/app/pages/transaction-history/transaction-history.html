@@ -1,0 +1,53 @@
+ <app-header></app-header>
+
+ <div class="container ">
+    <h2 class="text-center textColor header-buff">Transaction History</h2>
+    <div *ngIf="error">
+      <label class="textColor"> Error </label>
+      <p class="textColor">{{error.message}}</p>
+    </div>
+    <div *ngIf="!error">
+      <div class="row">
+        <div class="col" id="stats-collapsable">
+            <button class="btn button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+                Transaction Statistics
+            </button>
+            <div class="collapse" id="collapseExample">
+                <div class="stats-value">
+                     <span >Total: </span><span>{{' '+transactionStats.total + ' '}}</span><span > | Average: </span><span>{{' '+transactionStats.average + ' '}}</span>
+                     <br/>
+                     <span >Min: </span><span>{{' '+ transactionStats.min + ' '}}</span><span >| Max: </span><span>{{' '+ transactionStats.max + ' '}}</span>
+                     <br/>
+                     <span >Count:</span><span>{{' '+ transactionStats.count}}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+   
+   <div class="tran-list">
+      <div id="niceRow" class="row niceRow" *ngFor="let tran of transactionArr;let i = index">
+
+    <div class="col ">
+      <div class="clickable">
+        <span>{{tran.bankTransactionDescription}}</span>
+      <br/>
+      <span>{{formatDate(tran.bankTransactionDate)}}</span>
+    </div>
+    
+    </div>
+
+    <div class="col">
+        <div class="col right-aligned-text">
+            <span>{{tran.bankTransactionAmount}}</span>
+        </div>
+    </div>
+      
+    
+  </div>
+   </div> 
+  
+</div>
+    
+</div>
+
+<app-footer></app-footer>

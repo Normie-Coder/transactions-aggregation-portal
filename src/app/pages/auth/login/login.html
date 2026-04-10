@@ -1,0 +1,61 @@
+<div class="container">
+  <div class="row">
+    <div class="col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2">
+      <div class="text-center label" *ngIf="isCredentialsInCorrect">
+        <span class="text-center error">Please enter correct credentials</span>
+      </div>
+      <div class="control">
+        <h2 class="text-center textColor head">Transaction Aggregation: Sign In</h2>
+      </div>
+
+      <h6 class="textColor">Already have an account?</h6>
+      <p>Enter your email address and password (Credentials are case sensitive).</p>
+
+      <div  class="label">
+        <span class="error">*</span><label>indicates a required field.</label>
+      </div>
+      
+      <form #f="ngForm" (ngSubmit)="onSubmit($event)" ngNativeValidate>
+        <div id="user-data">
+          <div class="form-group">
+            <label for="username">Username</label><span class="error">*</span>
+            <input id="username" 
+              type="text" 
+              class="form-control"
+              name="username"
+              required
+              #username="ngModel"
+              ngModel
+              />
+               <span  *ngIf="!username.valid && username.touched">Please enter user name</span> 
+          </div>
+          
+          <div class="form-group">
+            <label for="password">Password</label><span class="error">*</span>
+            <input 
+                id="password" 
+                type="password" 
+                name="password" 
+                required
+                ngModel
+                #password="ngModel"
+                class="form-control"/>
+              <span *ngIf="!password && password.touched">Please enter password</span>
+          </div>
+        </div>
+
+     
+        <div class="d-grid gap-2 d-md-block">
+          <button class="btn btn-info  m-2" type="submit">Sign in</button>
+          
+        </div>
+      </form>
+      
+      
+      
+    </div>
+  </div>
+</div>
+
+
+<app-footer></app-footer>

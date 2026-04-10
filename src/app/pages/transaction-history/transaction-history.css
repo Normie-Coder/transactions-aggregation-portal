@@ -1,0 +1,36 @@
+#stats-collapsable{
+    margin-bottom: 20px;
+    text-align: center;
+    color: cadetblue;
+}
+
+.button{
+    background-color: cadetblue;
+    margin-bottom: 10px;
+}
+.button:hover{
+    color: white;
+}
+
+.stats-value{
+    display: block;
+    box-sizing: border-box;
+   border: 1px solid cadetblue;
+   border-radius: 5px;
+}
+
+.tran-list{
+    display: block;
+    overflow-y: scroll;
+    max-height: 90%;
+    -ms-overflow-style: none;  /* Internet Explorer 10+ */
+    scrollbar-width: none;
+    margin-bottom: 50px;
+    box-sizing: border-box;
+   border: 1px solid cadetblue;
+   padding-left: 15px;
+    padding-right: 15px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    border-radius: 5px;
+}
