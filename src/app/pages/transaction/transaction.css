@@ -1,7 +1,7 @@
 #divUsers{
     display: block;
     overflow-y: scroll;
-    max-height: 300px;
+    max-height: 250px;
     -ms-overflow-style: none;  /* Internet Explorer 10+ */
     scrollbar-width: none;
     margin-bottom: 50px;
@@ -69,7 +69,7 @@ select {
   color: white;
   font-size: inherit;
   margin: 0;
-  overflow: hidden;
+  /* overflow: hidden; */
   padding-top: 2px;
   padding-bottom: 2px;
   text-overflow: ellipsis;

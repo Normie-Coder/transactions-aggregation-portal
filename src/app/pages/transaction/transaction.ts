@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, inject, OnInit, ViewChild } from '@angular/core';
-import { UserTransaction } from '../user-transaction/user-transaction';
-import { ProvinceTransaction } from '../province-transaction/province-transaction';
-import { GenderTransaction } from '../gender-transaction/gender-transaction';
+
+
+
 import { CityTransaction } from '../city-transaction/city-transaction';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
@@ -15,15 +15,17 @@ import { TransactionStatistics } from '../../core/data/values/transactionStatist
 import { LocalStorageService } from '../../core/service/local-storage';
 import { Header } from '../header/header';
 import { Footer } from '../footer/footer';
+import { HttpParams } from '@angular/common/http';
 
 @Component({
   selector: 'app-transaction',
-  imports: [FormsModule, RouterModule, CommonModule, Header, Footer],
+  imports: [FormsModule, RouterModule, CommonModule, Header],
   templateUrl: './transaction.html',
   styleUrl: './transaction.css',
 })
 export class Transaction implements OnInit {
   baseUrl = '';
+  error:any = null;
   users:any = null;
   cities:any = null;
   genders:any = null;
@@ -38,8 +40,28 @@ export class Transaction implements OnInit {
       {id: 4, name: 'Min'}
    ];
 
+   categories = [
+      {id: 1, name: 'Eating out'},
+      {id: 2, name: 'Housing'},
+      {id: 10, name: 'Insurance'},
+      {id: 3, name: 'Entertainment'},
+      {id: 4, name: 'Groceries'},
+      {id: 5, name: 'Transport'},
+      {id: 6, name: 'Travel & holidays'},
+      {id: 7, name: 'Fuel'},
+      {id: 8, name: 'Fitness'},
+      {id: 9, name: 'Phone and internet'},
+      {id: 11, name: 'Hardware'},
+      {id: 12, name: 'ATM'},
+      {id: 13, name: 'Banking'},
+      {id: 14, name: 'Medical'},
+      {id: 15, name: 'Utilities'}
+   ];
+
   
    selectedValue = 0;
+   categorySelectedValue:any[] = this.categories.map(cat=>cat.id);
+   //categorySelectedValue:any[] = this.categories
 
   private httpService = inject(HttpService);
   private localStorageService = inject(LocalStorageService);
@@ -48,29 +70,37 @@ export class Transaction implements OnInit {
     Chart.register(...registerables);
   }
   ngOnInit(): void {
+    
+    GeneralService.consoleLog('init >>>>>>>>>>>>>>>>>>>>>>>>>>')
     this.baseUrl = UrlData.urlBase;
     const userUrl = this.baseUrl + UrlData.getUsers;
 
-    this.getUsers(userUrl);
+    this.getUsers(userUrl+ 'data');
     const cityUrl = this.baseUrl + UrlData.getCities;
-    this.getCity(cityUrl);
+    this.getCity(cityUrl+'data');
 
     const genderUrl = this.baseUrl + UrlData.getGenders;
-    this.getGender(genderUrl);
+   this.getGender(genderUrl+'data');
     
   }
 
+  
+
   public getUsers(url:string){
-    this.httpService.connectToServer(url, null, 'GET', true).subscribe(user =>{
+    const data = {id: this.categorySelectedValue, 'lowerLimit':this.lower, 'upperLimit':this.upper };
+    this.httpService.connectToServer(url, data, 'POST', true).subscribe(user =>{
       GeneralService.consoleLog(user);
       this.users = user;
       this.changeDetectorRef.detectChanges();
+    }, err=>{
+      this.error =err;
     });
   
   }
 
   public getCity(url:string){
-    this.httpService.connectToServer(url, null, 'GET', true).subscribe(cities =>{
+    const data = {id: this.categorySelectedValue, 'lowerLimit':this.lower, 'upperLimit':this.upper };
+    this.httpService.connectToServer(url, data, 'POST', true).subscribe(cities =>{
       GeneralService.consoleLog(cities);
       this.cities = cities;
       
@@ -79,16 +109,22 @@ export class Transaction implements OnInit {
       this.createBarChart();
       this.changeDetectorRef.detectChanges();
   
+    }, e=>{
+      this.error = e;
     });
   
   }
 
   public getGender(url:string){
-    this.httpService.connectToServer(url, null, 'GET', true).subscribe(genders =>{
+   // let params = new HttpParams().set('lowerLimit', this.lower).set('upperLimit', this.upper);
+    const data = {id: this.categorySelectedValue, 'lowerLimit':this.lower, 'upperLimit':this.upper };
+    this.httpService.connectToServer(url, data, 'POST', true).subscribe(genders =>{
       GeneralService.consoleLog(genders);
       this.genders = genders;
       this.genderChart();
       
+    }, e=>{
+      this.error = e;
     });
 
     
@@ -97,12 +133,58 @@ export class Transaction implements OnInit {
   
   }
 
+   public onKeyPress(event:any){
+    GeneralService.consoleLog(this.lower + ' : '+ this.upper);
+    if (this.upper > 70)
+      this.upper = 70;
+    if (this.upper < 20)
+      this.upper=20;
+    
+    if (this.lower > 70)
+      this.lower = 70;
+    if (this.lower < 20)
+      this.lower=20;
+    if (this.upper< this.lower)
+      this.upper = this.lower;
+   
+    const userUrl = this.baseUrl + UrlData.getUsers;
+
+    this.getUsers(userUrl+ 'data');
+    const cityUrl = this.baseUrl + UrlData.getCities;
+    this.getCity(cityUrl+'data');
+
+    const genderUrl = this.baseUrl + UrlData.getGenders;
+   this.getGender(genderUrl+'data');
+    
+    this.changeDetectorRef.detectChanges();
+  }
+
   public onChangeStats(stat:any){
-    GeneralService.consoleLog(stat);
+    //GeneralService.consoleLog(stat);
+
+    if (this.upper > 70)
+      this.upper = 70;
+    if (this.upper < 20)
+      this.upper=20;
+    
+    if (this.lower > 70)
+      this.lower = 70;
+    if (this.lower < 20)
+      this.lower=20;
+    if (this.upper< this.lower)
+      this.upper = this.lower;
 
     this.stat = this.options[stat].name.toLowerCase();
-    this.createBarChart()
-    this.genderChart();
+   // this.createBarChart()
+   // this.genderChart();
+   const userUrl = this.baseUrl + UrlData.getUsers;
+
+    this.getUsers(userUrl+ 'data');
+    const cityUrl = this.baseUrl + UrlData.getCities;
+    this.getCity(cityUrl+'data');
+
+    const genderUrl = this.baseUrl + UrlData.getGenders;
+   this.getGender(genderUrl+'data');
     this.changeDetectorRef.detectChanges();
   }
 

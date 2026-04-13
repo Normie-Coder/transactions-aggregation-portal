@@ -16,6 +16,12 @@
     </div>
 </div>
 -->
+<div *ngIf="error">
+      <label class="textColor"> Error </label>
+      <p class="textColor">{{error.message}}</p>
+    
+</div>
+<div *ngIf="!error">
 <div class="row" id="selectors">
   <div id="statis" class="col">
   <label class="label" for="myListOptions">Statistic Type</label>
@@ -28,7 +34,20 @@
  
   </select>
 </div>
-<!--
+
+  <div id="categoryDiv" class="col">
+  <label class="label" for="category">Category</label>
+  <select id="category" name="category"  
+          class="form-select" 
+          aria-label="Default select example" 
+          [(ngModel)]="categorySelectedValue"
+          multiple>
+    
+    <option *ngFor="let cat of categories" [ngValue]="cat.id">{{cat.name}}</option>
+ 
+  </select>
+</div>
+
 <div id="statis" class="col">
 
   <div class="row">
@@ -38,10 +57,13 @@
         id="lower" 
         type="number" 
         name="lower" 
+        (keyup.enter)="onKeyPress($event)"
+        
         required
         [(ngModel)]="lower"
         min="20" 
         max="70"
+       
         class="form-control"/>
     </div>
     <div class="col">
@@ -54,17 +76,16 @@
         [(ngModel)]="upper"
         min="20" 
         max="70"
+       (keyup.enter)="onKeyPress($event)"
         class="form-control"/>
     </div>
   </div>
   
-  
 </div>
--->
 </div>
 
 
-  <div id="divUsers" (dblclick)="onUsersTransaction()">
+  <div id="divUsers" >
     <div  class="row staticRow" *ngFor="let user of users;let i = index">
      <div class="col ">
       <div class="clickable">
@@ -112,6 +133,7 @@
       
     
   </div>
+  </div>
   
 
   
@@ -121,4 +143,4 @@
 </div>
 
 <router-outlet></router-outlet>
-<app-footer></app-footer>
+<!-- <app-footer></app-footer> -->

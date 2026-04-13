@@ -20,15 +20,14 @@ export class AuthService {
     setInterval(() => {
       GeneralService.consoleLog('renew token initiated baby>>>>>>>>>>>>>>>>>>>>>>>>>>>>')
     this.connectorToServer(url);
-    }, 1000*60*2);
+    }, 1000*60*6);
     
   }
 
   private connectorToServer(renewUrl:string){
     this.httpService.connectToServer(renewUrl,null,'GET',false).subscribe((response:any) =>{
       console.log(response)
-      let token = response.token;
-      this.localStorageService.setItem('token',token);
+   
     },
     err=> {
       console.log(err);
@@ -40,9 +39,9 @@ export class AuthService {
 
   }
 
-  login(token:string){
+  login(bool:string){
     this.renewToken();
-    this.localStorageService.setItem('isLoggedIn', token)
+    this.localStorageService.setItem('isLoggedIn', bool)
   }
 
   logout(): void{

@@ -26,7 +26,7 @@ export class LocalStorageService {
   }
 
   public setObject(key:string, value: object){
-     GeneralService.consoleLog('setObject >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>');
+    // GeneralService.consoleLog('setObject >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>');
     localStorage.setItem(key, JSON.stringify(value));
   }
 

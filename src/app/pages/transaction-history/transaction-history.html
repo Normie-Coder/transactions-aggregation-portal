@@ -1,14 +1,75 @@
  <app-header></app-header>
 
- <div class="container ">
+ <div class="container">
     <h2 class="text-center textColor header-buff">Transaction History</h2>
     <div *ngIf="error">
       <label class="textColor"> Error </label>
       <p class="textColor">{{error.message}}</p>
     </div>
     <div *ngIf="!error">
-      <div class="row">
+      
+        
+   
+      <div class="row categoryDiv">
+
+      <div class="col-2">
+        <button class="btn  button" (click)="getTransaction()">Get Transaction</button>
+      </div>
+        
+        <div id="categoryDiv" class="col-6">
+          <label class="" for="category">Category</label>
+          <select id="category" name="category"  
+            class="form-select" 
+            aria-label="Default select example" 
+            
+            [(ngModel)]="categorySelectedValue"
+            multiple>
+    
+              <option *ngFor="let cat of categories" [ngValue]="cat.id">{{cat.name}}</option>
+ 
+        </select>
+      </div>
+
+     
+        
+    </div>
+   
+   <div class="tran-list">
+      <div id="niceRow" class="row niceRow" *ngFor="let tran of transactionArr;let i = index">
+
+        <div class="col ">
+          <div class="clickable">
+            <span>{{tran.bankTransactionDescription}}</span>
+          <br/>
+          <span>{{formatDate(tran.bankTransactionDate)}}</span>
+          </div>
+        
+        </div>
+
+        <div class="col">
+            <div class="col right-aligned-text">
+                <span>{{tran.bankTransactionAmount}}</span>
+            </div>
+        </div>
+      
+    
+    </div>
+
+</div> 
+  
+</div>
+
+<div class="row">
         <div class="col" id="stats-collapsable">
+
+          <div class="stats-value">
+                     <span >Total: </span><span>{{' '+transactionStats.total + ' '}}</span><span > | Average: </span><span>{{' '+transactionStats.average + ' '}}</span>
+                     <br/>
+                     <span >Min: </span><span>{{' '+ transactionStats.min + ' '}}</span><span >| Max: </span><span>{{' '+ transactionStats.max + ' '}}</span>
+                     <br/>
+                     <span >Count:</span><span>{{' '+ transactionStats.count}}</span>
+          </div>
+          <!--
             <button class="btn button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
                 Transaction Statistics
             </button>
@@ -22,31 +83,10 @@
                 </div>
             </div>
         </div>
+        -->
+       
+        
     </div>
-   
-   <div class="tran-list">
-      <div id="niceRow" class="row niceRow" *ngFor="let tran of transactionArr;let i = index">
-
-    <div class="col ">
-      <div class="clickable">
-        <span>{{tran.bankTransactionDescription}}</span>
-      <br/>
-      <span>{{formatDate(tran.bankTransactionDate)}}</span>
-    </div>
-    
-    </div>
-
-    <div class="col">
-        <div class="col right-aligned-text">
-            <span>{{tran.bankTransactionAmount}}</span>
-        </div>
-    </div>
-      
-    
-  </div>
-   </div> 
-  
-</div>
     
 </div>
 

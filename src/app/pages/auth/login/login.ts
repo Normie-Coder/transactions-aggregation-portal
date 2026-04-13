@@ -70,28 +70,15 @@ export class Login {
    this.httpService.connectToServer(loginUrl,this.auth,'POST',false).subscribe(
     (response:any) => {
         GeneralService.consoleLog(response);
-        let token = response.token;
         let isAdmin = response.admin;
-        let userId = response.userId;
 
         this.localStorageService.setBoolean('isAdmin', isAdmin);
         this.authService.login('true');
-        this.localStorageService.setItem('token', token);
         const usersUrl = this.baseUrl + UrlData.getUsers;
-
-        this.httpService.connectToServer(usersUrl+userId,null,'GET',true).subscribe(user=>{
-                GeneralService.consoleLog(user)
-              this.localStorageService.setObject('userData',user )
-              //this.isCredentialsInCorrect = true;
-              this.changeDetectorRef.detectChanges();
-              this.router.navigate(['/transaction']);
-            },
-            err=>{
-                GeneralService.consoleLog(err)
-                //this.isCredentialsInCorrect = true;
-               this.changeDetectorRef.detectChanges();
-            }
-        )
+        this.changeDetectorRef.detectChanges();
+        GeneralService.consoleLog('before i navigate');
+        this.router.navigate(['/transaction']);
+        GeneralService.consoleLog('after i navigate');
        
     },
     err => {

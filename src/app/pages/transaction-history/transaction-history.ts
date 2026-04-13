@@ -20,6 +20,26 @@ export class TransactionHistory implements OnInit, OnDestroy{
   baseUrl = '';
   error:any = null;
 
+  categories = [
+      {id: 1, name: 'Eating out'},
+      {id: 2, name: 'Housing'},
+      {id: 10, name: 'Insurance'},
+      {id: 3, name: 'Entertainment'},
+      {id: 4, name: 'Groceries'},
+      {id: 5, name: 'Transport'},
+      {id: 6, name: 'Travel & holidays'},
+      {id: 7, name: 'Fuel'},
+      {id: 8, name: 'Fitness'},
+      {id: 9, name: 'Phone and internet'},
+      {id: 11, name: 'Hardware'},
+      {id: 12, name: 'ATM'},
+      {id: 13, name: 'Banking'},
+      {id: 14, name: 'Medical'},
+      {id: 15, name: 'Utilities'}
+   ];
+
+   categorySelectedValue:any[] = this.categories.map(cat=>cat.id);
+
   private httpService = inject(HttpService);
   private localStorageService = inject(LocalStorageService);
   transactionStats:any;
@@ -55,7 +75,8 @@ export class TransactionHistory implements OnInit, OnDestroy{
   }
 
   public getTranctions(url:string){
-    this.httpService.connectToServer(url, null, 'GET', true).subscribe(response =>{
+    const data = {id: this.categorySelectedValue, 'lowerLimit':0, 'upperLimit':0 };
+    this.httpService.connectToServer(url, data, 'POST', true).subscribe(response =>{
       GeneralService.consoleLog(response);
       const temp:any = response;
       this.transactionArr = temp.transactionList;
@@ -63,6 +84,13 @@ export class TransactionHistory implements OnInit, OnDestroy{
       this.changeDetectorRef.detectChanges();
     });
   
+  }
+
+  public getTransaction() {
+    
+    const transactionUrl = this.baseUrl + UrlData.getTransactionUrl;
+    this.getTranctions(transactionUrl);
+
   }
 
 
