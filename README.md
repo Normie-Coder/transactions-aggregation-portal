@@ -16,4 +16,3 @@ This project was generated using [Angular CLI](https://github.com/angular/angula
 7  there are 15 categories and you can scroll that select element. The page is created with all 15 elements selected
 8  Age is restricted between 20 and 70. you can press enter on either input element (lower and upper limit) to filter.
 9  you can also view all transaction history by going to transaction-history page.
-10. Github repo: https://github.com/Normie-Coder/transactions-aggregation-portal.git
